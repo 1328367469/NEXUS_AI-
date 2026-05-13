@@ -1,0 +1,6 @@
+{
+  "name": "NEXUS_AI 后端管理平台",
+  "description": "专业的招聘 AI 知识库与人才套件管理平台。支持文件上传、切片、语义检索、简历分析、JD匹配及面试报告生成。",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

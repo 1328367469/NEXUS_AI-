@@ -1,0 +1,91 @@
+{
+  "entities": {
+    "KnowledgeFile": {
+      "title": "Knowledge File",
+      "description": "A document uploaded to the AI knowledge base.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "processing", "indexed", "error"] },
+        "chunkCount": { "type": "number" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "status", "userId", "createdAt"]
+    },
+    "KnowledgeChunk": {
+      "title": "Knowledge Chunk",
+      "description": "A sliced segment of a knowledge file.",
+      "type": "object",
+      "properties": {
+        "fileId": { "type": "string" },
+        "content": { "type": "string" },
+        "index": { "type": "number" },
+        "metadata": { "type": "object" }
+      },
+      "required": ["fileId", "content", "index"]
+    },
+    "Resume": {
+      "title": "Resume",
+      "description": "A user's resume data.",
+      "type": "object",
+      "properties": {
+        "content": { "type": "string" },
+        "analysis": { "type": "object" },
+        "regeneration": { "type": "string" },
+        "status": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "JobDescription": {
+      "title": "Job Description",
+      "description": "A job posting details.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "matchScore": { "type": "number" },
+        "matchReport": { "type": "string" },
+        "userId": { "type": "string" }
+      }
+    },
+    "InterviewSession": {
+       "title": "Interview Session",
+       "description": "An interview simulation session.",
+       "type": "object",
+       "properties": {
+         "title": { "type": "string" },
+         "questions": { "type": "array" },
+         "answers": { "type": "array" },
+         "report": { "type": "string" },
+         "missingSkills": { "type": "array" },
+         "status": { "type": "string" },
+         "userId": { "type": "string" }
+       }
+    }
+  },
+  "firestore": {
+    "/knowledge_files": {
+      "schema": "KnowledgeFile",
+      "description": "User uploaded knowledge files."
+    },
+    "/knowledge_chunks": {
+      "schema": "KnowledgeChunk",
+      "description": "Chunks for vector search."
+    },
+    "/resumes": {
+      "schema": "Resume",
+      "description": "User resumes and analysis."
+    },
+    "/job_descriptions": {
+      "schema": "JobDescription",
+      "description": "JD matching and analysis."
+    },
+    "/interviews": {
+      "schema": "InterviewSession",
+      "description": "Interviews and reports."
+    }
+  }
+}
